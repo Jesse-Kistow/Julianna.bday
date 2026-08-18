@@ -1,98 +1,1001 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Julianna 🎉</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #ffe0f0, #d9e7ff);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-family: "Poppins", sans-serif;
-      overflow: hidden;
-      color: #333;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Moments — For Julianna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-a: #fdf1f6;
+    --bg-b: #f6eefb;
+    --bg-c: #eaf1fc;
+    --ink: #3a2e39;
+    --ink-soft: #7a6b77;
+    --ink-faint: #ab9ca6;
+    --paper: #fffbf8;
+    --line: rgba(58, 46, 57, 0.14);
+    --rose: #ff6fa0;
+    --rose-soft: #ffe1ec;
+    --violet: #8f7bd8;
+    --violet-soft: #ece5fb;
+    --teal: #3fb6c2;
+    --teal-soft: #def5f6;
+    --gold: #e0a54c;
+    --shadow: 0 14px 34px -16px rgba(58, 46, 57, 0.32);
+    --shadow-soft: 0 6px 18px -10px rgba(58, 46, 57, 0.22);
+    --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-body: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hand: "Caveat", cursive;
+  }
 
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      color: #ff4da6;
-      text-shadow: 0 0 10px rgba(255, 77, 166, 0.4);
-      animation: popIn 1.5s ease;
-    }
+  * { box-sizing: border-box; }
 
-    p {
-      font-size: 1.3rem;
-      max-width: 600px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      animation: fadeIn 3s ease forwards;
-      animation-delay: 1s;
-    }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
 
-    .ending {
-      margin-top: 2rem;
-      font-weight: 600;
-      color: #555;
-      opacity: 0;
-      animation: fadeIn 2s ease forwards;
-      animation-delay: 3s;
-    }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: linear-gradient(160deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c));
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
 
-    @keyframes popIn {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+  /* Ambient background */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 {
+    width: 360px; height: 360px;
+    background: var(--rose-soft);
+    top: -120px; left: -100px;
+    animation: drift1 26s ease-in-out infinite alternate;
+  }
+  .blob-2 {
+    width: 300px; height: 300px;
+    background: var(--violet-soft);
+    bottom: -100px; right: -80px;
+    animation: drift2 30s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    to { transform: translate(40px, 30px) scale(1.08); }
+  }
+  @keyframes drift2 {
+    to { transform: translate(-30px, -20px) scale(1.05); }
+  }
 
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
+  .page-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
 
-    /* Confetti */
-    .confetti {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      background-color: #ff4da6;
-      opacity: 0.8;
-      animation: fall 5s linear infinite;
-    }
+  /* Header */
+  .site-header {
+    padding: 56px 0 20px;
+    text-align: center;
+    animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+    font-weight: 500;
+  }
+  .site-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .site-subtitle {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 420px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
 
-    @keyframes fall {
-      0% {
-        transform: translateY(-10vh) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(720deg);
-        opacity: 0;
-      }
+  /* Buttons */
+  .btn {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), #ff8fb4);
+    color: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px dashed var(--line);
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .btn-text {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    cursor: pointer;
+    padding: 6px 4px;
+    font-size: 0.92rem;
+  }
+  .btn-text:hover { color: var(--ink); }
+  .btn-icon {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-icon:hover { transform: translateY(-1px); background: #fff; }
+  .btn-danger-text { color: #c65a5a; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Today banner */
+  .today-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin: 0 0 28px;
+    box-shadow: var(--shadow-soft);
+    animation: riseIn 0.6s ease both;
+  }
+  .today-banner span {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+  }
+  .empty-state p {
+    max-width: 340px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .empty-state .empty-icon { font-size: 2.2rem; margin-bottom: 14px; }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0 0;
+  }
+  .timeline-item {
+    display: flex;
+    align-items: stretch;
+  }
+  .timeline-marker {
+    position: relative;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .timeline-marker .marker-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+  .timeline-item:last-of-type .timeline-marker .marker-line { bottom: 50%; }
+  .timeline-marker .dot {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent, var(--rose));
+    box-shadow: 0 0 0 4px var(--bg-a);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+  .timeline-card {
+    --accent: var(--rose);
+    --accent-soft: var(--rose-soft);
+    display: block;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px 20px;
+    margin: 6px 0 26px 4px;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, rotate 0.2s ease;
+  }
+  .timeline-item:nth-of-type(odd) .timeline-card { rotate: -0.6deg; }
+  .timeline-item:nth-of-type(even) .timeline-card { rotate: 0.7deg; }
+  .timeline-card:hover, .timeline-card:focus-visible {
+    rotate: 0deg;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .timeline-card .tape {
+    position: absolute;
+    top: -9px;
+    left: 22px;
+    width: 52px;
+    height: 18px;
+    background: var(--accent);
+    opacity: 0.5;
+    border-radius: 2px;
+    rotate: -3deg;
+  }
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .card-date {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .card-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--ink);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .card-snippet {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .add-ghost-card {
+    --accent: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 4px);
+    margin: 6px 0 26px 4px;
+    padding: 18px;
+    background: transparent;
+    border: 1.5px dashed var(--line);
+    border-radius: 16px;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  }
+  .add-ghost-card:hover {
+    border-color: var(--ink-faint);
+    color: var(--ink);
+    background: rgba(255,255,255,0.4);
+  }
+
+  /* Detail view */
+  .view[hidden] { display: none; }
+  .view-enter { animation: riseIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  #detail-view { padding-top: 20px; }
+  .detail-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .detail-actions { display: flex; gap: 8px; align-items: center; }
+  .delete-confirm-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 8px 6px 14px;
+  }
+
+  .detail-card {
+    --accent: var(--rose);
+    --accent-soft: var(--rose-soft);
+    background: var(--paper);
+    border-radius: 26px;
+    padding: 52px 40px 46px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    background-image: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 60%);
+  }
+  .detail-eyebrow {
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+  .detail-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--ink);
+    margin: 0 0 22px;
+    line-height: 1.25;
+  }
+  .detail-message {
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: 480px;
+    margin: 0 auto 26px;
+  }
+  .detail-closing {
+    font-family: var(--font-hand);
+    font-size: 1.7rem;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  /* Confetti */
+  #confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -10vh;
+    border-radius: 2px;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(115vh) rotate(600deg); opacity: 0; }
+  }
+
+  @keyframes riseIn {
+    0% { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 46, 57, 0.35);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-overlay[hidden] { display: none; }
+  .modal-card {
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 34px 30px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow);
+    animation: riseIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    line-height: 1;
+    padding: 6px;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-card h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0 0 22px;
+  }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    resize: vertical;
+  }
+  .field textarea { min-height: 96px; line-height: 1.5; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--rose);
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) translateY(0);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-6px); }
+  .toast.error { background: #a13e3e; }
+
+  .loading-note {
+    text-align: center;
+    color: var(--ink-faint);
+    padding: 40px 0;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 520px) {
+    .detail-card { padding: 40px 22px 36px; }
+    .modal-card { padding: 28px 20px; }
+    .site-header { padding-top: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
     }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <h1>Happy Birthday, Julianna 🎉</h1>
-  <p>Wishing you the happiest birthday, Julianna. You're such a fun person to be around and talk to. I hope today brings you as much joy as you give others.</p>
-  <div class="ending">Hope your day is as beautiful as you are💫</div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <p class="eyebrow">For Julianna</p>
+      <h1 class="site-title">Our Little Moments</h1>
+      <p class="site-subtitle">Every birthday, every anniversary, every reason I find to tell you something. New notes show up here as I leave them.</p>
+      <button class="btn btn-primary" id="btn-add" type="button">+ Leave a note</button>
+    </header>
+
+    <main>
+      <section id="home-view" class="view">
+        <div id="today-banner" class="today-banner" hidden>
+          <span id="today-banner-text"></span>
+          <button class="btn-text" id="btn-today-open" type="button">Open →</button>
+        </div>
+
+        <div id="loading-note" class="loading-note">Gathering your moments…</div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon">✍️</div>
+          <p>Nothing here yet. This is where your notes to Julianna will live — birthdays, anniversaries, or just because.</p>
+          <button class="btn btn-primary" id="btn-add-empty" type="button">+ Leave the first note</button>
+        </div>
+
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section id="detail-view" class="view" hidden>
+        <div class="detail-topbar">
+          <button class="btn-text" id="btn-back" type="button">← Back to our moments</button>
+          <div class="detail-actions" id="detail-actions">
+            <button class="btn-icon" id="btn-edit" type="button" aria-label="Edit this note" title="Edit">✏️</button>
+            <button class="btn-icon" id="btn-delete" type="button" aria-label="Delete this note" title="Delete">🗑️</button>
+          </div>
+          <div class="delete-confirm-row" id="delete-confirm-row" hidden>
+            <span>Delete for good?</span>
+            <button class="btn-text btn-danger-text" id="btn-delete-yes" type="button">Yes</button>
+            <button class="btn-text" id="btn-delete-cancel" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <article class="detail-card" id="detail-card">
+          <p class="detail-eyebrow" id="detail-eyebrow"></p>
+          <h2 class="detail-title" id="detail-title"></h2>
+          <p class="detail-message" id="detail-message"></p>
+          <p class="detail-closing" id="detail-closing"></p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="btn-modal-close" type="button" aria-label="Close">✕</button>
+      <h2 id="modal-title">Leave a note</h2>
+      <form id="note-form">
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date" required>
+        </div>
+        <div class="field">
+          <label for="f-occasion">Occasion</label>
+          <select id="f-occasion">
+            <option value="birthday">🎂 Birthday</option>
+            <option value="anniversary">💍 Anniversary</option>
+            <option value="other">💌 Just because</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input type="text" id="f-title" required placeholder="Happy Birthday, Julianna 🎉">
+        </div>
+        <div class="field">
+          <label for="f-message">Your note</label>
+          <textarea id="f-message" required placeholder="Write what's on your heart…"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-closing">Sign off</label>
+          <input type="text" id="f-closing" placeholder="Hope your day is as beautiful as you are 💫">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save">Save note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Create confetti
-    const colors = ['#ff4da6', '#ffd700', '#7df9ff', '#b19cd9', '#ffb347'];
-    for (let i = 0; i < 80; i++) {
-      const confetti = document.createElement('div');
-      confetti.classList.add('confetti');
-      confetti.style.left = Math.random() * 100 + 'vw';
-      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-      confetti.style.width = confetti.style.height = Math.random() * 8 + 4 + 'px';
-      document.body.appendChild(confetti);
+    const OCCASIONS = {
+      birthday:    { emoji: '🎂', label: 'Birthday',     accent: '#ff6fa0', soft: '#ffe1ec', suggested: 'Happy Birthday, Julianna 🎉' },
+      anniversary: { emoji: '💍', label: 'Anniversary',  accent: '#8f7bd8', soft: '#ece5fb', suggested: 'Happy Anniversary, Julianna 💍' },
+      other:       { emoji: '💌', label: 'Just because',  accent: '#3fb6c2', soft: '#def5f6', suggested: '' }
+    };
+
+    const CONFETTI_COLORS = {
+      birthday:    ['#ff6fa0', '#ffd36e', '#ff9fc4', '#ffb6d9', '#fff0a8'],
+      anniversary: ['#8f7bd8', '#c9b8ff', '#e0a54c', '#b39ddb', '#f4e3ff'],
+      other:       ['#3fb6c2', '#7fd8de', '#a0e8ec', '#5ec8d8', '#c8f4f6']
+    };
+
+    const STORAGE_KEY = 'notes';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let notes = [];
+    let editingId = null;
+    let currentDetailId = null;
+    let toastTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function esc(str) {
+      const d = document.createElement('div');
+      d.textContent = str == null ? '' : String(str);
+      return d.innerHTML;
     }
+
+    function seedNote() {
+      return {
+        id: 'seed-nov-8-2025',
+        date: '2025-11-08',
+        occasion: 'birthday',
+        title: 'Happy Birthday, Julianna 🎉',
+        message: "Wishing you the happiest birthday, Julianna. You're such a fun person to be around and talk to. I hope today brings you as much joy as you give others.",
+        closing: 'Hope your day is as beautiful as you are 💫',
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    async function loadNotes() {
+      try {
+        const res = await window.storage.get(STORAGE_KEY, true);
+        notes = res && res.value ? JSON.parse(res.value) : [];
+      } catch (e) {
+        notes = [];
+      }
+      if (!Array.isArray(notes) || notes.length === 0) {
+        notes = [seedNote()];
+        await persistNotes();
+      }
+      notes.sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    async function persistNotes() {
+      try {
+        const result = await window.storage.set(STORAGE_KEY, JSON.stringify(notes), true);
+        if (!result) throw new Error('no result');
+        return true;
+      } catch (e) {
+        showToast("Couldn't save — check your connection and try again.", true);
+        return false;
+      }
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function monthDay(dateStr) { return dateStr.slice(5); }
+
+    function truncate(text, n) {
+      return text.length > n ? text.slice(0, n).trim() + '…' : text;
+    }
+
+    function showToast(msg, isError) {
+      const t = el('toast');
+      t.textContent = msg;
+      t.classList.toggle('error', !!isError);
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function playEnter(node) {
+      node.classList.remove('view-enter');
+      void node.offsetWidth;
+      node.classList.add('view-enter');
+    }
+
+    /* ---------- Rendering ---------- */
+
+    function renderTimeline() {
+      const list = el('timeline');
+      const empty = el('empty-state');
+      list.innerHTML = '';
+
+      if (notes.length === 0) {
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+        notes.forEach((note) => list.appendChild(buildCard(note)));
+      }
+
+      const ghost = document.createElement('li');
+      ghost.style.listStyle = 'none';
+      ghost.innerHTML = `<button class="add-ghost-card" type="button">+ Leave another note</button>`;
+      ghost.querySelector('button').addEventListener('click', () => openModal('add'));
+      list.appendChild(ghost);
+
+      renderTodayBanner();
+    }
+
+    function buildCard(note) {
+      const meta = OCCASIONS[note.occasion] || OCCASIONS.other;
+      const li = document.createElement('li');
+      li.className = 'timeline-item';
+      li.style.listStyle = 'none';
+
+      const isToday = monthDay(note.date) === monthDay(todayISO());
+
+      li.innerHTML = `
+        <div class="timeline-marker"><span class="marker-line"></span><span class="dot"></span></div>
+        <div style="flex:1;">
+          <div class="timeline-card" role="button" tabindex="0" aria-label="Open note: ${esc(note.title)}, ${esc(formatDate(note.date))}">
+            <span class="tape"></span>
+            <div class="card-top-row">
+              <span class="card-date">${esc(formatDate(note.date))}</span>
+              ${isToday ? '<span class="card-badge">🎉 Today</span>' : ''}
+            </div>
+            <h3 class="card-title">${esc(note.title)}</h3>
+            <p class="card-snippet">${esc(truncate(note.message, 110))}</p>
+          </div>
+        </div>
+      `;
+
+      const marker = li.querySelector('.dot');
+      marker.style.setProperty('--accent', meta.accent);
+      const card = li.querySelector('.timeline-card');
+      card.style.setProperty('--accent', meta.accent);
+      card.style.setProperty('--accent-soft', meta.soft);
+      card.addEventListener('click', () => openDetail(note.id));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(note.id); }
+      });
+
+      return li;
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    }
+
+    function renderTodayBanner() {
+      const banner = el('today-banner');
+      const match = notes.find((n) => monthDay(n.date) === monthDay(todayISO()));
+      if (!match) { banner.hidden = true; return; }
+      el('today-banner-text').textContent = `✨ Today is "${match.title}"`;
+      banner.hidden = false;
+      el('btn-today-open').onclick = () => openDetail(match.id);
+    }
+
+    function celebrateIfToday() {
+      const match = notes.find((n) => monthDay(n.date) === monthDay(todayISO()));
+      if (match) celebrate(match.occasion, 90);
+    }
+
+    /* ---------- Detail view ---------- */
+
+    function openDetail(id) {
+      const note = notes.find((n) => n.id === id);
+      if (!note) return;
+      currentDetailId = id;
+      const meta = OCCASIONS[note.occasion] || OCCASIONS.other;
+
+      el('detail-eyebrow').textContent = `${formatDate(note.date)} · ${meta.label}`;
+      el('detail-title').textContent = note.title;
+      el('detail-message').textContent = note.message;
+      el('detail-closing').textContent = note.closing || '';
+      el('detail-closing').style.display = note.closing ? '' : 'none';
+
+      const card = el('detail-card');
+      card.style.setProperty('--accent', meta.accent);
+      card.style.setProperty('--accent-soft', meta.soft);
+
+      resetDeleteConfirm();
+      el('home-view').hidden = true;
+      const dv = el('detail-view');
+      dv.hidden = false;
+      playEnter(dv);
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+      celebrate(note.occasion, 70);
+    }
+
+    function backToHome() {
+      currentDetailId = null;
+      el('detail-view').hidden = true;
+      const hv = el('home-view');
+      hv.hidden = false;
+      playEnter(hv);
+    }
+
+    /* ---------- Confetti ---------- */
+
+    function celebrate(occasion, count) {
+      if (prefersReducedMotion) return;
+      const layer = el('confetti-layer');
+      layer.innerHTML = '';
+      const colors = CONFETTI_COLORS[occasion] || CONFETTI_COLORS.other;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = Math.random() * 7 + 4;
+        piece.style.width = size + 'px';
+        piece.style.height = size + 'px';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const duration = Math.random() * 2.5 + 3;
+        piece.style.animationDuration = duration + 's';
+        piece.style.animationDelay = (Math.random() * 0.6) + 's';
+        layer.appendChild(piece);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 6500);
+    }
+
+    /* ---------- Modal / form ---------- */
+
+    function openModal(mode, note) {
+      editingId = mode === 'edit' && note ? note.id : null;
+      el('modal-title').textContent = mode === 'edit' ? 'Edit this note' : 'Leave a note';
+      el('btn-save').textContent = mode === 'edit' ? 'Save changes' : 'Save note';
+
+      if (mode === 'edit' && note) {
+        el('f-date').value = note.date;
+        el('f-occasion').value = note.occasion;
+        el('f-title').value = note.title;
+        el('f-message').value = note.message;
+        el('f-closing').value = note.closing || '';
+      } else {
+        el('note-form').reset();
+        el('f-occasion').value = 'birthday';
+      }
+
+      const overlay = el('modal-overlay');
+      overlay.hidden = false;
+      setTimeout(() => el('f-date').focus(), 30);
+    }
+
+    function closeModal() {
+      el('modal-overlay').hidden = true;
+      editingId = null;
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const date = el('f-date').value;
+      const occasion = el('f-occasion').value;
+      const title = el('f-title').value.trim();
+      const message = el('f-message').value.trim();
+      const closing = el('f-closing').value.trim();
+      if (!date || !title || !message) return;
+
+      if (editingId) {
+        const idx = notes.findIndex((n) => n.id === editingId);
+        if (idx !== -1) {
+          notes[idx] = { ...notes[idx], date, occasion, title, message, closing, updatedAt: new Date().toISOString() };
+        }
+      } else {
+        notes.push({
+          id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+          date, occasion, title, message, closing,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      notes.sort((a, b) => a.date.localeCompare(b.date));
+      const wasEditingCurrentDetail = editingId && currentDetailId === editingId;
+      const savedId = editingId || notes[notes.length - 1].id;
+      const ok = await persistNotes();
+      closeModal();
+      renderTimeline();
+
+      if (ok) showToast('Saved ✓');
+
+      if (wasEditingCurrentDetail) {
+        openDetail(savedId);
+      } else if (!el('detail-view').hidden) {
+        backToHome();
+      }
+    }
+
+    /* ---------- Delete ---------- */
+
+    function resetDeleteConfirm() {
+      el('detail-actions').hidden = false;
+      el('delete-confirm-row').hidden = true;
+    }
+
+    async function deleteCurrentNote() {
+      const id = currentDetailId;
+      notes = notes.filter((n) => n.id !== id);
+      const ok = await persistNotes();
+      renderTimeline();
+      backToHome();
+      if (ok) showToast('Note deleted');
+    }
+
+    /* ---------- Wiring ---------- */
+
+    function wireEvents() {
+      el('btn-add').addEventListener('click', () => openModal('add'));
+      el('btn-add-empty').addEventListener('click', () => openModal('add'));
+      el('btn-back').addEventListener('click', backToHome);
+      el('btn-modal-close').addEventListener('click', closeModal);
+      el('btn-cancel').addEventListener('click', closeModal);
+      el('note-form').addEventListener('submit', handleFormSubmit);
+
+      el('f-occasion').addEventListener('change', () => {
+        const titleField = el('f-title');
+        if (!titleField.value.trim()) {
+          titleField.value = OCCASIONS[el('f-occasion').value].suggested;
+        }
+      });
+
+      el('modal-overlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeModal();
+      });
+
+      el('btn-edit').addEventListener('click', () => {
+        const note = notes.find((n) => n.id === currentDetailId);
+        if (note) openModal('edit', note);
+      });
+
+      el('btn-delete').addEventListener('click', () => {
+        el('detail-actions').hidden = true;
+        el('delete-confirm-row').hidden = false;
+      });
+      el('btn-delete-cancel').addEventListener('click', resetDeleteConfirm);
+      el('btn-delete-yes').addEventListener('click', deleteCurrentNote);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!el('modal-overlay').hidden) closeModal();
+        else if (!el('detail-view').hidden) backToHome();
+      });
+    }
+
+    async function init() {
+      wireEvents();
+      await loadNotes();
+      el('loading-note').hidden = true;
+      renderTimeline();
+      celebrateIfToday();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
